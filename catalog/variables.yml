@@ -1,0 +1,190 @@
+# catalog/variables.yml
+# One entry per standardized variable. Source variables map to standard names.
+# is_additive: true  → count/sum type; can be aggregated by summing
+# is_additive: false → rate/index/median; requires weighted average or recomputation
+
+variables:
+
+  # ── ACS 5-Year (2023) ────────────────────────────────────────────────────────
+
+  - dataset_id: acs5_2023
+    source_variable_name: B01003_001E
+    standard_variable_name: total_pop
+    label: "Total Population"
+    definition: "Total population count in the geographic unit."
+    unit: persons
+    value_type: count
+    is_additive: true
+    default_aggregation_method: sum
+    recommended_weight_type: none
+    denominator_field: null
+    notes: "Base denominator for most population-weighted aggregations."
+
+  - dataset_id: acs5_2023
+    source_variable_name: B19013_001E
+    standard_variable_name: median_hhi
+    label: "Median Household Income"
+    definition: >
+      Median household income in the past 12 months (in inflation-adjusted dollars).
+    unit: USD
+    value_type: median
+    is_additive: false
+    default_aggregation_method: population_weighted_mean
+    recommended_weight_type: population
+    denominator_field: total_pop
+    notes: >
+      Do not sum across geographies. Aggregate using population-weighted average
+      or recompute from distribution if available.
+
+  - dataset_id: acs5_2023
+    source_variable_name: B17001_002E
+    standard_variable_name: pop_below_poverty
+    label: "Population Below Poverty Level"
+    definition: >
+      Count of individuals for whom poverty status is determined
+      whose income is below the poverty threshold.
+    unit: persons
+    value_type: count
+    is_additive: true
+    default_aggregation_method: sum
+    recommended_weight_type: none
+    denominator_field: total_pop
+    notes: "Divide by total_pop to compute poverty rate."
+
+  - dataset_id: acs5_2023
+    source_variable_name: B17001_001E
+    standard_variable_name: pop_poverty_universe
+    label: "Population for Whom Poverty Status is Determined"
+    definition: "Universe count used as denominator for poverty rate computation."
+    unit: persons
+    value_type: count
+    is_additive: true
+    default_aggregation_method: sum
+    recommended_weight_type: none
+    denominator_field: null
+    notes: "Use as denominator for poverty rate, not total_pop."
+
+  - dataset_id: acs5_2023
+    source_variable_name: B25003_001E
+    standard_variable_name: total_housing_units
+    label: "Total Occupied Housing Units"
+    definition: "Total number of occupied housing units."
+    unit: units
+    value_type: count
+    is_additive: true
+    default_aggregation_method: sum
+    recommended_weight_type: none
+    denominator_field: null
+    notes: null
+
+  - dataset_id: acs5_2023
+    source_variable_name: B25003_002E
+    standard_variable_name: owner_occupied_units
+    label: "Owner-Occupied Housing Units"
+    definition: "Number of owner-occupied housing units."
+    unit: units
+    value_type: count
+    is_additive: true
+    default_aggregation_method: sum
+    recommended_weight_type: none
+    denominator_field: total_housing_units
+    notes: "Divide by total_housing_units for homeownership rate."
+
+  # ── CDC PLACES (2024) ─────────────────────────────────────────────────────────
+
+  - dataset_id: cdc_places_2024
+    source_variable_name: DIABETES_CrudePrev
+    standard_variable_name: diabetes_crude_prev
+    label: "Diagnosed Diabetes Prevalence (Crude)"
+    definition: >
+      Crude prevalence (%) of adults aged ≥18 years who have ever been told
+      by a doctor, nurse, or other health professional that they have diabetes
+      (excluding gestational diabetes).
+    unit: percent
+    value_type: rate
+    is_additive: false
+    default_aggregation_method: population_weighted_mean
+    recommended_weight_type: population
+    denominator_field: null
+    notes: "Model-based estimate from BRFSS. Use age-adjusted version for comparisons."
+
+  - dataset_id: cdc_places_2024
+    source_variable_name: OBESITY_CrudePrev
+    standard_variable_name: obesity_crude_prev
+    label: "Obesity Prevalence (Crude)"
+    definition: >
+      Crude prevalence (%) of adults aged ≥18 years who have a body mass index
+      (BMI) ≥ 30.0 kg/m².
+    unit: percent
+    value_type: rate
+    is_additive: false
+    default_aggregation_method: population_weighted_mean
+    recommended_weight_type: population
+    denominator_field: null
+    notes: "Model-based estimate from BRFSS."
+
+  - dataset_id: cdc_places_2024
+    source_variable_name: MHLTH_CrudePrev
+    standard_variable_name: poor_mental_health_prev
+    label: "Poor Mental Health Prevalence (Crude)"
+    definition: >
+      Crude prevalence (%) of adults who report 14 or more days of poor
+      mental health in the past 30 days.
+    unit: percent
+    value_type: rate
+    is_additive: false
+    default_aggregation_method: population_weighted_mean
+    recommended_weight_type: population
+    denominator_field: null
+    notes: "Model-based estimate from BRFSS."
+
+  # ── CDC SVI (2022) ────────────────────────────────────────────────────────────
+
+  - dataset_id: cdc_svi_2022
+    source_variable_name: RPL_THEMES
+    standard_variable_name: svi_overall_rank
+    label: "Overall SVI Percentile Ranking"
+    definition: >
+      Overall Social Vulnerability Index percentile rank (0–1).
+      Higher values indicate greater social vulnerability.
+    unit: percentile_0_1
+    value_type: index
+    is_additive: false
+    default_aggregation_method: population_weighted_mean
+    recommended_weight_type: population
+    denominator_field: null
+    notes: "Ranks are relative to the national distribution. -999 = no data."
+
+  # ── EPA Smart Location Database (v3) ─────────────────────────────────────────
+
+  - dataset_id: epa_sld_v3
+    source_variable_name: NatWalkInd
+    standard_variable_name: walkability_index
+    label: "National Walkability Index"
+    definition: >
+      Block group-level walkability index (1–20) derived from intersection
+      density, transit access, and employment mix.
+    unit: index_1_20
+    value_type: index
+    is_additive: false
+    default_aggregation_method: area_weighted_mean
+    recommended_weight_type: area
+    denominator_field: null
+    notes: "Higher = more walkable. Use area weighting when aggregating to tract."
+
+  # ── USDA Food Access (2019) ───────────────────────────────────────────────────
+
+  - dataset_id: usda_food_access_2019
+    source_variable_name: LILATracts_1And10
+    standard_variable_name: lila_tract_flag
+    label: "Low-Income, Low-Access Tract (1mi/10mi)"
+    definition: >
+      Binary flag: 1 if the tract qualifies as low-income AND has low access
+      to supermarkets (≥1 mile urban / ≥10 miles rural).
+    unit: binary
+    value_type: flag
+    is_additive: false
+    default_aggregation_method: none
+    recommended_weight_type: none
+    denominator_field: null
+    notes: "Tract-level classification, not a continuous measure."

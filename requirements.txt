@@ -1,0 +1,17 @@
+# Core dependencies
+duckdb>=0.10
+pandas>=2.0
+geopandas>=0.14
+pyarrow>=14.0
+shapely>=2.0
+pyyaml>=6.0
+click>=8.1
+requests>=2.31
+tqdm>=4.66
+
+# Dev / test dependencies
+pytest>=7.4
+pytest-cov>=4.1
+ruff>=0.3
+ipykernel>=6.0
+jupyter>=1.0

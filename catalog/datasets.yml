@@ -1,0 +1,187 @@
+# catalog/datasets.yml
+# One entry per dataset release. Add new entries when ingesting a new year.
+# DO NOT remove or rename existing entries — append only.
+
+datasets:
+
+  - dataset_id: acs5_2023
+    source_name: census
+    dataset_name: "American Community Survey 5-Year Estimates, 2019-2023"
+    theme: demographics
+    description: >
+      ACS 5-year estimates at tract and block group level.
+      Covers population, household income, poverty, race/ethnicity, housing tenure.
+    official_url: "https://www.census.gov/data/developers/data-sets/acs-5year.html"
+    ingest_method: census_api
+    raw_format: json
+    primary_geography: tract
+    secondary_geographies: [block_group, county]
+    temporal_grain: annual
+    year: 2023
+    release: "2019-2023"
+    boundary_vintage_rule: "use 2020 boundaries"
+    boundary_vintage: 2020
+    update_frequency: annual
+    raw_path: "raw/census/acs5/2023"
+    silver_path: "silver/tabular/acs5_2023.parquet"
+    gold_outputs:
+      - "mart_tract_demographics_2023.parquet"
+
+  - dataset_id: cdc_places_2024
+    source_name: cdc
+    dataset_name: "CDC PLACES: Local Data for Better Health, 2024 Release"
+    theme: health
+    description: >
+      Census tract-level estimates of chronic disease prevalence, health behaviors,
+      and health outcomes. Derived from BRFSS survey data using small area estimation.
+    official_url: "https://www.cdc.gov/places/"
+    ingest_method: direct_download
+    raw_format: csv
+    primary_geography: tract
+    secondary_geographies: [county, zcta]
+    temporal_grain: annual
+    year: 2024
+    release: "2024"
+    boundary_vintage_rule: "use 2020 boundaries"
+    boundary_vintage: 2020
+    update_frequency: annual
+    raw_path: "raw/cdc/places/2024"
+    silver_path: "silver/tabular/cdc_places_2024.parquet"
+    gold_outputs:
+      - "mart_tract_health_2024.parquet"
+
+  - dataset_id: cdc_svi_2022
+    source_name: cdc
+    dataset_name: "CDC/ATSDR Social Vulnerability Index, 2022"
+    theme: social_vulnerability
+    description: >
+      Tract-level social vulnerability index with 16 census variables grouped
+      into 4 themes: socioeconomic status, household composition, minority status,
+      housing type and transportation.
+    official_url: "https://www.atsdr.cdc.gov/placeandhealth/svi/"
+    ingest_method: direct_download
+    raw_format: csv
+    primary_geography: tract
+    secondary_geographies: [county]
+    temporal_grain: biennial
+    year: 2022
+    release: "2022"
+    boundary_vintage_rule: "use 2020 boundaries"
+    boundary_vintage: 2020
+    update_frequency: biennial
+    raw_path: "raw/cdc/svi/2022"
+    silver_path: "silver/tabular/cdc_svi_2022.parquet"
+    gold_outputs:
+      - "mart_tract_demographics_2022.parquet"
+
+  - dataset_id: epa_sld_v3
+    source_name: epa
+    dataset_name: "EPA Smart Location Database, Version 3"
+    theme: built_environment
+    description: >
+      Block group-level built environment metrics: walkability index, transit access,
+      employment density, land use mix, intersection density.
+    official_url: "https://www.epa.gov/smartgrowth/smart-location-mapping"
+    ingest_method: direct_download
+    raw_format: gdb
+    primary_geography: block_group
+    secondary_geographies: [tract, county]
+    temporal_grain: periodic
+    year: 2021
+    release: "v3"
+    boundary_vintage_rule: "use 2020 boundaries"
+    boundary_vintage: 2020
+    update_frequency: irregular
+    raw_path: "raw/epa/sld/v3"
+    silver_path: "silver/tabular/epa_sld_v3.parquet"
+    gold_outputs:
+      - "mart_bg_built_env_2021.parquet"
+
+  - dataset_id: usda_food_access_2019
+    source_name: usda
+    dataset_name: "USDA Food Access Research Atlas, 2019"
+    theme: food_access
+    description: >
+      Tract-level food access indicators: distance to supermarkets,
+      low-income and low-access classifications, vehicle availability.
+    official_url: "https://www.ers.usda.gov/data-products/food-access-research-atlas/"
+    ingest_method: direct_download
+    raw_format: xlsx
+    primary_geography: tract
+    secondary_geographies: [county]
+    temporal_grain: periodic
+    year: 2019
+    release: "2019"
+    boundary_vintage_rule: "use 2010 boundaries"
+    boundary_vintage: 2010
+    update_frequency: irregular
+    raw_path: "raw/usda/food_access/2019"
+    silver_path: "silver/tabular/usda_food_access_2019.parquet"
+    gold_outputs:
+      - "mart_tract_food_access_2019.parquet"
+
+  - dataset_id: lehd_lodes_2021
+    source_name: lehd
+    dataset_name: "LEHD Origin-Destination Employment Statistics (LODES), 2021"
+    theme: employment
+    description: >
+      Block-level employment and commuting flows from Census LEHD program.
+      Includes workplace area characteristics (WAC) and residence area characteristics (RAC).
+    official_url: "https://lehd.ces.census.gov/data/"
+    ingest_method: direct_download
+    raw_format: csv_gz
+    primary_geography: block_group
+    secondary_geographies: [tract, county]
+    temporal_grain: annual
+    year: 2021
+    release: "2021"
+    boundary_vintage_rule: "use 2020 boundaries"
+    boundary_vintage: 2020
+    update_frequency: annual
+    raw_path: "raw/lehd/lodes/2021"
+    silver_path: "silver/tabular/lehd_lodes_2021.parquet"
+    gold_outputs:
+      - "mart_bg_built_env_2021.parquet"
+
+  - dataset_id: fema_nfhl_2024
+    source_name: fema
+    dataset_name: "FEMA National Flood Hazard Layer, 2024"
+    theme: flood_risk
+    description: >
+      Spatial flood zone designations from FEMA FIRM maps.
+      Includes 100-year and 500-year flood zones, regulatory floodway.
+    official_url: "https://www.fema.gov/flood-maps/national-flood-hazard-layer"
+    ingest_method: direct_download
+    raw_format: gdb
+    primary_geography: polygon
+    secondary_geographies: [tract, county]
+    temporal_grain: continuous
+    year: 2024
+    release: "2024"
+    boundary_vintage_rule: "use 2020 boundaries"
+    boundary_vintage: 2020
+    update_frequency: continuous
+    raw_path: "raw/fema/nfhl/2024"
+    silver_path: "silver/spatial/fema_nfhl_2024.parquet"
+    gold_outputs:
+      - "mart_tract_flood_exposure_2024.parquet"
+
+  - dataset_id: tiger_tract_2020
+    source_name: census
+    dataset_name: "TIGER/Line Census Tract Boundaries, 2020"
+    theme: geography
+    description: "Official 2020 decennial census tract boundaries (all US states + DC)."
+    official_url: "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"
+    ingest_method: direct_download
+    raw_format: shapefile
+    primary_geography: tract
+    secondary_geographies: []
+    temporal_grain: decennial
+    year: 2020
+    release: "2020"
+    boundary_vintage_rule: "is the boundary"
+    boundary_vintage: 2020
+    update_frequency: decennial
+    raw_path: "raw/census/tiger_line/tract/2020"
+    silver_path: "silver/boundaries/tract_2020.parquet"
+    gold_outputs: []
